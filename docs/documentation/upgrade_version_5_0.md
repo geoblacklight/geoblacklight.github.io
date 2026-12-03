@@ -364,6 +364,11 @@ For the Blacklight side of this, Blacklight publishes its own
 worth skimming, particularly if you have customised Blacklight itself rather than only
 GeoBlacklight.
 
+If `bundle install` moved you to a newer version of Rails, you may also start seeing Rails' own
+deprecation warnings, such as one about `to_time` preserving the timezone. These come from Rails,
+not from GeoBlacklight; the
+[Rails upgrade guide](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) explains them.
+
 ## 4. Stylesheets and JavaScript
 
 This is the largest part of the upgrade. GeoBlacklight 4 used Sprockets for the core stylesheets
@@ -585,6 +590,19 @@ instead, following each package's own instructions for import maps, and keep the
 `package.json` only if your stylesheets import from them. `@hotwired/turbo-rails` does not belong
 here either: the `turbo-rails` gem provides it.
 
+A common case is `blacklight_range_limit`, which many applications use for a year range facet.
+Its gem pins its own JavaScript, so you only need to pin `chart.js` and its one dependency, and then
+start it from `app/javascript/application.js`, below the `import Blacklight` line:
+
+```javascript
+import BlacklightRangeLimit from "blacklight-range-limit";
+BlacklightRangeLimit.init({ onLoadHandler: Blacklight.onLoad });
+```
+
+The [plugin's README](https://github.com/projectblacklight/blacklight_range_limit#manual-javascript-setup-is-not-hard)
+has the `chart.js` pins to copy. If this is set up wrong, the error it raises stops the rest of
+your JavaScript as well, including the maps; see [step 10](#10-check-your-work).
+
 If you have a `Procfile.dev`, replace the Vite line with the CSS watcher:
 
 `Procfile.dev`
@@ -603,8 +621,15 @@ yarn install
 yarn build:css
 ```
 
-**`yarn build:css` must be part of your deployment**, before `assets:precompile`. If your
-production CSS is missing after you deploy, this is almost always why.
+Use Yarn for this, not npm. If you have a `package-lock.json` from npm, delete it, and
+commit the `yarn.lock` that `yarn install` writes. `cssbundling-rails` runs the install and
+`build:css` for you as part of `assets:precompile`, choosing Yarn or npm by the lockfile it finds,
+so a leftover `package-lock.json` can mean your server installs a different set of packages from
+the one you tested with.
+
+**Your deployment must build the CSS.** Running `assets:precompile` does this, as long as Yarn is
+installed on the server and `SKIP_CSS_BUILD` is not set. If your production CSS is missing after
+you deploy, this is almost always why.
 
 ### A note about Vite
 
@@ -807,7 +832,8 @@ Finally, a few templates have no component to move to:
 
 `app/views/catalog/_home_text.html.erb` still exists in GeoBlacklight 5, so overrides of it keep
 working — but its contents were rewritten to use a component for the homepage map, and Bootstrap 5
-renamed classes such as `text-right` to `text-end`. Compare yours against the new version.
+renamed classes such as `text-right` to `text-end`. Compare yours against
+[the GeoBlacklight 5 version](https://github.com/geoblacklight/geoblacklight/blob/release-5.x/app/views/catalog/_home_text.html.erb).
 
 ### SolrDocument methods
 
@@ -826,8 +852,10 @@ body, after `include Geoblacklight::SolrDocument`.
 `document.geom_field` gave you `""`; on 5.x it gives you `nil`. So any local code doing
 `document.geom_field.empty?` or `.split(...)` will now raise. Search your application for these
 method names and check for that pattern. Two related changes in the same vein: a record whose
-access rights field is present but blank is no longer treated as restricted, and `publisher` is
-now single-valued, so citations for a record with several publishers will only show the first.
+access rights field is present but blank is no longer treated as restricted, and
+`document.publisher` now returns a single string. The Aardvark publisher field itself is still
+multi-valued, and your metadata does not need to change, but `document.publisher` only gives you
+the first value, so citations for a record with several publishers will only show the first.
 
 ## 6. The catalog controller
 
@@ -936,8 +964,12 @@ and fullscreen are no longer configurable per protocol.
 for JSON. It can still build an attribute table from an HTML response, but it cannot then highlight
 the feature you clicked on the map, and it cannot tell an empty result from a real one.
 
-**Add these**, which are new in 5.x. `DOWNLOAD_FORMATS` is required — vector downloads raise an
-error without it:
+**Add these**, which are new in 5.x. They are all top-level settings, so they can go anywhere in
+the file; the template happens to put `ICON_MAPPING` and `IIIF_DRAG_DROP_LINK` at the very end.
+`DOWNLOAD_FORMATS` is required — vector downloads raise an error without it. `IIIF_DRAG_DROP_LINK`
+is optional: it adds a IIIF logo to records that have a IIIF manifest, which people can drag into
+a IIIF viewer of their own, such as Mirador, to open the record there. New applications have it
+switched on; leave it out if you don't want it.
 
 ```yaml
 DOWNLOAD_FORMATS:
@@ -960,6 +992,8 @@ ICON_MAPPING:
   penn-state: pennsylvania-state-university
   purdue: purdue-university
   wisconsin: university-of-wisconsin-madison
+
+IIIF_DRAG_DROP_LINK: '@manifest?manifest=@manifest'
 ```
 
 There are also new `LEAFLET` options in 5.x worth knowing about, none of them required: a
@@ -973,16 +1007,67 @@ and adjust to taste.
 
 `config/locales/geoblacklight.en.yml`
 
-If GeoBlacklight 4.7 warned you about translation keys, they are keys 5.x no longer looks up, so
-your wording would quietly revert to the default. `geoblacklight.references.services_close` became
-`blacklight.modal.close`; `geoblacklight.citation.retrieved_from` is gone because citations now end
-with the record's URL; and the `geoblacklight.tools.open_carto` and `geoblacklight.download.hgl_*`
-keys are gone with the features they described.
+GeoBlacklight's translations come from the gem, and each key in your file overrides just that one
+key. So your file only needs the keys whose wording you have changed. Many applications have a
+copy of GeoBlacklight 4's whole file instead, and comparing it with
+[the GeoBlacklight 5 version](https://github.com/geoblacklight/geoblacklight/blob/release-5.x/config/locales/geoblacklight.en.yml)
+turns up a lot of differences. Most of them need nothing from you:
 
-Provider icons are the fiddly one. Twelve short names were replaced by longer ones, and GeoBlacklight
-5 routes them through the `ICON_MAPPING` setting above. If you had translated
-`blacklight.icon.wisconsin`, rename it to `blacklight.icon.university-of-wisconsin-madison`. If you
-added your own icons for institutions not in that list, they are unaffected.
+- **Keys that are new in 5.x** — `geoblacklight.modal.copy-citation`, `geoblacklight.show.table_name`,
+  the `tilejson`, `wmts` and `xyz` entries under `geoblacklight.help_text.viewer_protocol`, and
+  the `iiif-drag-drop` and `triangle-exclamation-solid` icons, among others — are supplied by the
+  gem. Add them only if you want to change their wording.
+- **Keys that are gone** are the ones GeoBlacklight 4.7 warned you about. 5.x no longer looks them
+  up, so your wording would quietly revert to the default. `geoblacklight.references.services_close`
+  became `blacklight.modal.close`; `geoblacklight.citation.retrieved_from` is gone because citations
+  now end with the record's URL; and the `geoblacklight.tools.open_carto` and
+  `geoblacklight.download.hgl_*` keys are gone with the features they described.
+- **Provider icons** are the fiddly one. Twelve short names were replaced by longer ones, and
+  GeoBlacklight 5 routes them through the `ICON_MAPPING` setting above. If you had translated
+  `blacklight.icon.wisconsin`, rename it to `blacklight.icon.university-of-wisconsin-madison`.
+
+If you have a full copy of the file, the simplest fix is to cut it down to the keys you actually
+changed. Everything you delete falls back to GeoBlacklight 5's wording, including all of the above.
+
+### Icons of your own
+
+If you added an SVG icon of your own — usually a provider logo for your institution — it will
+disappear. GeoBlacklight 4 looked for icons as SVG files in `app/assets/images/blacklight/`.
+GeoBlacklight 5 does not read that directory: each icon is a small component class with the SVG
+inside it, and an icon with no class is silently left blank.
+
+Name the class after your old SVG file. Icon names have not changed — a provider of
+`UMass Amherst` still looks for `umass-amherst` — so `app/assets/images/blacklight/umass-amherst.svg`
+becomes `Blacklight::Icons::UmassAmherstComponent`. Replace the example `<svg>` element below with
+the one from your file, and add the `<title>` line to it:
+
+`app/components/blacklight/icons/umass_amherst_component.rb`
+
+```ruby
+module Blacklight
+  module Icons
+    class UmassAmherstComponent < Blacklight::Icons::IconComponent
+      def svg
+        <<~SVG
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+            <title>#{title}</title>
+            <path d="..."/>
+          </svg>
+        SVG
+      end
+
+      def title
+        t("blacklight.icon.#{name}")
+      end
+    end
+  end
+end
+```
+
+This is how GeoBlacklight's own icons are written, so any of
+[them](https://github.com/geoblacklight/geoblacklight/tree/release-5.x/app/components/blacklight/icons)
+makes a good example. The `title` reads the same `blacklight.icon.umass-amherst` translation as
+before, so keep that in your locale file. Once the icon shows up, you can delete the old SVG file.
 
 ## 8. Apache Solr and reindexing
 
@@ -1085,7 +1170,8 @@ Then walk through this list:
 - [ ] A **search** returns results, and the results map shows bounding boxes.
 - [ ] Every **facet** appears, with the right labels, and filtering works.
 - [ ] A **record page** loads, showing the map viewer and the metadata table.
-- [ ] The **provider icons** are right — these depend on the `ICON_MAPPING` setting.
+- [ ] The **provider icons** are right — these depend on the `ICON_MAPPING` setting, and your own
+      institution's icon on the component from [step 7](#icons-of-your-own).
 - [ ] **Download buttons** work, for both direct file downloads and generated formats such as
       Shapefile and GeoJSON. This exercises `DOWNLOAD_FORMATS`.
 - [ ] The **web services** panel opens and the copy-to-clipboard buttons work.
@@ -1096,6 +1182,16 @@ Then walk through this list:
 - [ ] You have dealt with **every line in `gbl5-warnings.txt`** from
       [step 1](#boot-the-application-and-read-the-warnings). GeoBlacklight 5 no longer runs those
       checks, so it cannot tell you this itself — its warnings are about GeoBlacklight 6.
+
+!!! tip "If the maps and buttons do nothing"
+
+    If pages load but nothing on them responds — no maps, facets that will not expand, Cite,
+    Download and web services buttons that do nothing, no related records — the cause is usually a
+    single JavaScript error. With import maps, one module that fails to load, or fails as it
+    starts, can stop all of `application.js` from running, so everything breaks at once. Open
+    your browser's developer tools and look in the JavaScript console. A common
+    culprit is a plugin that was not moved over to import maps, such as
+    [`blacklight_range_limit`](#building-css).
 
 Then reindex, and check relevance ranking on a few searches you know well.
 
