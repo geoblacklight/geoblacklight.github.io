@@ -33,7 +33,7 @@ We welcome contributions from developers, metadata specialists, designers, and a
 
 - ### Help Triage Issues
 
-  Join our Issue Triage Group, where developers meet quarterly to review and prioritize GitHub issues. [Reach out on Slack to join.](https://join.slack.com/t/geo4lib/shared_invite/zt-3baz35i9x-gLVsSGz8MCDlkGePjk7Ejw)
+  Join our Issue Triage Group, where developers meet quarterly to review and prioritize GitHub issues. [Reach out on Slack to join.](#join-the-conversation)
 
   [:material-github: Review our ongoing project board](https://github.com/orgs/geoblacklight/projects/2)
 

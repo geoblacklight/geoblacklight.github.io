@@ -19,9 +19,9 @@ Welcome to the workshop, "A hands on introduction to GeoBlacklight"!
 Workshop Dates:
 
 - [Code4Lib 2015](http://wiki.code4lib.org/2015_Preconference_Proposals#A_hands-on_introduction_to_GeoBlacklight) - February 9, 2015
-- [Open Repositories 2015](https://www.conftool.com/or2015/index.php?page=browseSessions&form_session=20&metadata=show&presentations=show) - June 8, 2015
-- [DLF Forum](https://dlfforum2015.sched.org/event/4ALf/a-hands-on-introduction-to-geoblacklight) - October 28, 2015
-- [Geo4Lib Camp](https://wiki.duraspace.org/display/hydra/Geo4LibCamp+2016) - January 25, 2016
+- Open Repositories 2015 - June 8, 2015
+- DLF Forum - October 28, 2015
+- [Geo4Lib Camp](https://web.archive.org/web/20160625074947/https://wiki.duraspace.org/display/hydra/Geo4LibCamp+2016) - January 25, 2016
 
 Workshop facilitators:
 
@@ -74,7 +74,7 @@ That's ok. GIS data indexed into GeoBlacklight becomes progressively more useful
 
 GeoBlacklight (the Ruby on Rails, Blacklight based application) is part of a larger effort to provide library services to geospatial data users. Several additional software augment GeoBlacklight and discovery capabilities.
 
-- {--[GeoBlacklight-Schema](https://github.com/geoblacklight/geoblacklight/blob/master/schema/geoblacklight-schema.md)--} {++[OpenGeoMetadata](https://opengeometadata.org/reference)++} - the metadata schema used in GeoBlacklight
+- {--[GeoBlacklight-Schema](https://github.com/geoblacklight/geoblacklight/blob/v1.0.0/schema/geoblacklight-schema.md)--} {++[OpenGeoMetadata](https://opengeometadata.org/reference)++} - the metadata schema used in GeoBlacklight
 - [GeoMonitor](https://github.com/geoblacklight/geo_monitor) - a WMS service monitor that provides atomic updates to Solr
 - [GeoBlacklight Sidecar Images](https://github.com/geoblacklight/geoblacklight_sidecar_images) - Store local copies of remote imagery in GeoBlacklight
 - [OpenIndexMaps](https://openindexmaps.org/) - a community and format for sharing index maps
@@ -122,7 +122,7 @@ Local attendees of the workshop have the option of just using the pre-created en
 
 !!! note
 
-    You can complete this tutorial without Vagrant as long as you already have the above mentioned software on your machine. If you do, you may skip ahead to <a href="{% post_url 2015-02-09-create-your-application %}">Part 3 - Create your application</a>
+    You can complete this tutorial without Vagrant as long as you already have the above mentioned software on your machine. If you do, you may skip ahead to <a href="#part-3-create-your-geoblacklight-application">Part 3 - Create your application</a>
 
     Also, if you are not at the workshop (or perhaps if you want to prepare your own environment for a workshop you are facilitating), you can create the virtual machine for the workshop, by following [this guide](2016-01-23-using-packer-to-create-a-development-virtual-machine.md).
 
@@ -392,8 +392,7 @@ So far you have a working GeoBlacklight application with a test framework instal
 ## Part 4: Index Solr documents
 
 1. [Overview](#overview)
-1. [Download fixture documents](#download-fixture-documents)
-1. [Index documents](#index-documents)
+1. [Download fixture documents](#download-fixture-metadata-documents)
 
 ### Overview
 
@@ -438,7 +437,7 @@ The fixtures directory is useful for quickly indexing a small number documents i
 
 Now you should see <a href="http://127.0.0.1:3000">facets listed</a> on the lower left hand part of the page. Try a search! You can <a href="http://127.0.0.1:3000/?q=*">search for *</a> to search for everything.
 
-Want to index some more documents? Check out [this tutorial](2015-02-05-using-geocombine-to-harvest-and-index-opengeometadata.markdown) on how to easily index metadata from OpenGeoMetadata.
+Want to index some more documents? Check out [this tutorial](2015-02-05-using-geocombine-to-harvest-and-index-opengeometadata.md) on how to easily index metadata from OpenGeoMetadata.
 
 There are many ways to customize your GeoBlacklight application, and unfortunately we can't cover them all with this tutorial. GeoBlacklight tries to stick to similar patterns as Blacklight, so most of the Blacklight customization techniques should hold true.
 

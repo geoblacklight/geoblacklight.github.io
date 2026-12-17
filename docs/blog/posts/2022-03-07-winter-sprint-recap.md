@@ -19,14 +19,14 @@ Here are links to five tangible outcomes that we developed during the two-week s
 1. Production release of [GeoBlacklight, version 3.6.0](https://github.com/geoblacklight/geoblacklight/releases/tag/v3.6.0)
 1. Release candidate of [GeoBlacklight, version 4.0.0-rc1](https://github.com/geoblacklight/geoblacklight/releases/tag/v4.0.0-rc1)
 1. New metadata website: [opengeometadata.org](https://opengeometadata.org)
-1. Migrated guides for GeoBlacklight development: [geoblacklight.org/guides](https://geoblacklight.org/guides)
+1. Migrated guides for GeoBlacklight development: [geoblacklight.org/documentation](../../documentation/index.md)
 1. New version of [GeoCombine](https://github.com/OpenGeoMetadata/GeoCombine/releases/tag/v0.6.0)
 
 ## Highlights
 
 ### New locations for documentation
 
-All documentation for the GeoBlacklight community has been moved **away from** the GitHub Wiki. Information about GeoBlacklight, development, and customization can now be found on the [Guides section of this website](https://geoblacklight.org/guides.html). All metadata documentation has been migrated to [opengeometadata.org](https://opengeometadata.org).
+All documentation for the GeoBlacklight community has been moved **away from** the GitHub Wiki. Information about GeoBlacklight, development, and customization can now be found on the [Guides section of this website](../../documentation/index.md). All metadata documentation has been migrated to [opengeometadata.org](https://opengeometadata.org).
 
 ### New metadata website & tools
 
@@ -73,4 +73,4 @@ For the future, we decided to eventually **remove jQuery** dependencies. This wi
 
 ---
 
-For even more details, view our [running notes](https://docs.google.com/document/d/11WH53ZQma51AbkYmBPEJkZAsX9sIj5dl-_cSlbTDE3Q/edit?usp=sharing) from the daily standups and the GitHub projects boards for [development](https://github.com/geoblacklight/geoblacklight/projects/19) and [metadata](https://github.com/orgs/OpenGeoMetadata/projects/1).
+For even more details, view our [running notes](https://docs.google.com/document/d/11WH53ZQma51AbkYmBPEJkZAsX9sIj5dl-_cSlbTDE3Q/edit?usp=sharing) from the daily standups and the GitHub projects boards for development and [metadata](https://github.com/orgs/OpenGeoMetadata/projects/1).

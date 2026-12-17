@@ -6,7 +6,7 @@ This guide covers the quickest way to get up and running with GeoBlacklight, inc
 - How to add and index geospatial content.
 
 !!! warning "Required dependencies"
-    Before getting started, make sure you have installed the [required dependencies listed on the Developers page](../developers#dependencies). You will also need the Ruby on Rails CLI installed for the `rails new` command:
+    Before getting started, make sure you have installed the [required dependencies listed on the Developers page](developers.md#dependencies). You will also need the Ruby on Rails CLI installed for the `rails new` command:
 
     ```bash
     gem install rails

@@ -138,7 +138,7 @@ For existing GBL installations, you will need to [add the Settings.OVERLAP_RATIO
 OVERLAP_RATIO_BOOST: "2"
 ```
 
-If this option has a value, the boost will be [appended to the spatial search](https://github.com/geoblacklight/geoblacklight/blob/master/app/models/concerns/geoblacklight/spatial_search_behavior.rb#L22-L26) like so:
+If this option has a value, the boost will be [appended to the spatial search](https://github.com/geoblacklight/geoblacklight/blob/v2.0.0/app/models/concerns/geoblacklight/spatial_search_behavior.rb#L22-L26) like so:
 
 ```ruby
     if Settings.OVERLAP_RATIO_BOOST

@@ -15,7 +15,7 @@ The latest sprint resulted in several new outcomes: a metadata field, multiple d
 !!! info "KEY LINKS"
 
     * [Documentation for new Aardvark field, **Display Note**](https://opengeometadata.org/ogm-aardvark/#display-note)
-    * [GeoBlacklight release and technology dependency matrix.](https://geoblacklight.org/documentation/overview/releases/)
+    * [GeoBlacklight release and technology dependency matrix.](../../documentation/releases.md)
     * [Sidecar Images Plugin](https://github.com/geoblacklight/geoblacklight_sidecar_images)
     * [Dockerized GeoBlacklight](https://github.com/harvard-lts/GeoBlacklightDockerized)
 
@@ -54,7 +54,7 @@ Right now, the field can be added to your GeoBlacklight Solr instance as a simpl
 
 ## Versioning and roadmaps
 
-[We have a new Technology Matrix that maps out our GeoBlacklight release plans and technology dependencies.](https://geoblacklight.org/documentation/overview/releases/) This matrix takes into account compatiblity with the Blacklight Project, which recently [pre-released a beta version 8.0.](https://github.com/projectblacklight/blacklight/releases/tag/v8.0.0.beta1).
+[We have a new Technology Matrix that maps out our GeoBlacklight release plans and technology dependencies.](../../documentation/releases.md) This matrix takes into account compatiblity with the Blacklight Project, which recently [pre-released a beta version 8.0.](https://github.com/projectblacklight/blacklight/releases/tag/v8.0.0.beta1).
 
 ![tech-matrix](blog-images/matrix.png)
 
