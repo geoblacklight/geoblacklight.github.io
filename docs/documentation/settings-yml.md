@@ -6,7 +6,7 @@ URL for logo image to be used in generated Carto OneClick links.
 
 ### `CARTO_ONECLICK_LINK`
 
-Optional integration with [Carto OneClick Service](https://carto.com/engine/open-in-carto/).
+Optional integration with [Carto OneClick Service](https://web.archive.org/web/20250525151046/https://carto.com/engine/open-in-carto/).
 
 ### `ARCGIS_BASE_URL`
 

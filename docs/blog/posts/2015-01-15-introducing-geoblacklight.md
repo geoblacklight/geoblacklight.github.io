@@ -17,7 +17,7 @@ This blog serves as an announcement and engineering blog for developers and the 
 ![](./blog-images/geoblacklight-demo.gif)
 
 [geoblacklight]: http://geoblacklight.org
-[geoblacklightproject]: /projects/geoblacklight
+[geoblacklightproject]: ../../documentation/index.md
 [rubyonrails]: http://rubyonrails.org/
 [blacklight]: http://projectblacklight.org/
 [twitter]: https://twitter.com/geoblacklight

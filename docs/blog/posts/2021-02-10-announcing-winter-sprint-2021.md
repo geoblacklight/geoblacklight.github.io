@@ -30,7 +30,7 @@ This sprint will encompass three tracks:
 
 #### Track 1. Metadata
 
-The [GeoBlacklight Metadata Schema Workgroup](/projects/geoblacklight-schema/index.html) is developing a new version of the metadata schema. During the sprint, we will need developers and metadata specialists to review and implement the new schema.
+The [GeoBlacklight Metadata Schema Workgroup](https://web.archive.org/web/20211128063426/https://geoblacklight.org/projects/geoblacklight-schema/index.html) is developing a new version of the metadata schema. During the sprint, we will need developers and metadata specialists to review and implement the new schema.
 
 #### Track 2. Community
 

@@ -8,7 +8,7 @@ authors:
 
 # GeoBlacklight 2.0 is Here!
 
-Developers from Princeton, NYU, Cornell, and the University of Minnesota participated in a two-week [GeoBlacklight Winter Codesprint](https://github.com/geoblacklight/geoblacklight/projects/3) that resulted in a major new version, [GeoBlacklight 2.0](https://github.com/geoblacklight/geoblacklight/releases/tag/v2.0.0). This version is compatible with the latest release of the underlying framework, Blacklight 7, which itself includes several significant component upgrades for [Bootstrap 4](https://getbootstrap.com/docs/4.0/getting-started/introduction/) and [Rails 5.2](https://guides.rubyonrails.org/5_2_release_notes.html) support. [Visit the GeoBlacklight 2.0 Upgrade Guide](https://geoblacklight.org/guides.html#upgrading-to-geoblacklight-20) for more information.
+Developers from Princeton, NYU, Cornell, and the University of Minnesota participated in a two-week [GeoBlacklight Winter Codesprint](https://web.archive.org/web/20201027105544/https://github.com/geoblacklight/geoblacklight/projects/3) that resulted in a major new version, [GeoBlacklight 2.0](https://github.com/geoblacklight/geoblacklight/releases/tag/v2.0.0). This version is compatible with the latest release of the underlying framework, Blacklight 7, which itself includes several significant component upgrades for [Bootstrap 4](https://getbootstrap.com/docs/4.0/getting-started/introduction/) and [Rails 5.2](https://guides.rubyonrails.org/5_2_release_notes.html) support. [Visit the GeoBlacklight 2.0 Upgrade Guide](../../documentation/older-versions/upgrade_version_2_0.md) for more information.
 
 <!-- more -->
 
@@ -20,6 +20,6 @@ Developers from Princeton, NYU, Cornell, and the University of Minnesota partici
 
 - SEARCH SUPPRESSION: This offers a method for handling parent-child records that suppresses child records in a search query. For example, an atlas with hundreds of records representing individual pages would only show up once in the search results. The pages are then accessed from the parent record entry.
 
-- METADATA DOCUMENTATION: In an effort to provide guidance for new and existing GeoBlacklight metadata authors, we have added a new document, [Schema Commentary](https://github.com/geoblacklight/geoblacklight/blob/master/schema/schema-commentary.md), that discusses how several elements in the [GeoBlacklight 1.0 Metadata Schema](https://github.com/geoblacklight/geoblacklight/blob/master/schema/geoblacklight-schema.md) interact with the application and recommendations from the GeoBlacklight community of practice.
+- METADATA DOCUMENTATION: In an effort to provide guidance for new and existing GeoBlacklight metadata authors, we have added a new document, [Schema Commentary](https://github.com/geoblacklight/geoblacklight/blob/v2.0.0/schema/schema-commentary.md), that discusses how several elements in the [GeoBlacklight 1.0 Metadata Schema](https://github.com/geoblacklight/geoblacklight/blob/v2.0.0/schema/geoblacklight-schema.md) interact with the application and recommendations from the GeoBlacklight community of practice.
 
 Thanks to everyone who participated with code development and review. Consider joining us for the next!

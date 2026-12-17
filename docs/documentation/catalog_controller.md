@@ -13,4 +13,4 @@ Configurations you can alter include:
 - Default Search Behavior
   - Alter search ranking, sorting, and filtering.
 - Basemap Style
-  - See [Switching the default basemap](../leaflet/#switching-the-default-basemap)
+  - See [Switching the default basemap](leaflet.md#switching-the-default-basemap)

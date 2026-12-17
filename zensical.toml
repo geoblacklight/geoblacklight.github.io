@@ -8,7 +8,7 @@ copyright = "&copy; 2015 - 2026 GeoBlacklight Community"
 
 repo_url = "https://github.com/geoblacklight/geoblacklight"
 repo_name = "GeoBlacklight on GitHub"
-edit_uri = "https://geoblacklight.github.io/docs/"
+edit_uri = "https://github.com/geoblacklight/geoblacklight.github.io/edit/main/docs/"
 
 # extra_css = ["stylesheets/extra.css"]
 extra_css = ["stylesheets/showcase.css"]
@@ -93,6 +93,7 @@ toc.permalink = true
 pymdownx.arithmatex.generic = true
 pymdownx.betterem = {}
 pymdownx.caret = {}
+pymdownx.critic = {}
 pymdownx.details = {}
 pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
 pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"

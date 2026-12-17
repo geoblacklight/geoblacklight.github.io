@@ -257,7 +257,7 @@ After refreshing your web browser, the map viewer should now have a search contr
 
 ## Switching the default basemap
 
-GeoBlacklight comes with a default open-source basemap, Carto's Positron, but it is possible to switch to one of the [seven baselayers supported within the GeoBlacklight application](http://bl.ocks.org/Xatpy/raw/854297419bd7eb3421d0/). They are:
+GeoBlacklight comes with a default open-source basemap, Carto's Positron, but it is possible to switch to one of the [seven baselayers supported within the GeoBlacklight application](https://gist.github.com/Xatpy/854297419bd7eb3421d0). They are:
 
 - Dark Matter
 - Positron
@@ -702,7 +702,7 @@ To configure the stock CartoDB basemaps for higher resolution display you will h
 
 <img width="195" alt="basemap" src="https://cloud.githubusercontent.com/assets/784196/17187370/9343a206-53fe-11e6-9239-0500564d831b.png">
 
-Now copy the contents of the [Geoblacklight basemaps.js file](https://raw.githubusercontent.com/geoblacklight/geoblacklight/master/app/assets/javascripts/geoblacklight/basemaps.js) into your new file. On any basemaps that you want to enable retina, set `detectRetina` to `true`. Your file should look something like this:
+Now copy the contents of the [Geoblacklight basemaps.js file](https://raw.githubusercontent.com/geoblacklight/geoblacklight/v4.7.0/app/assets/javascripts/geoblacklight/basemaps.js) into your new file. On any basemaps that you want to enable retina, set `detectRetina` to `true`. Your file should look something like this:
 
 ```js
 // basemaps

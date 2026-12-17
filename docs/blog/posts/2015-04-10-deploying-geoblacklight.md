@@ -40,7 +40,7 @@ For a comparison between these relations databases, see [this extensive tutorial
 
 ### Solr index
 
-GeoBlacklight uses [Solr][solr] for as an index for advanced querying and faceting. Documents indexed into Solr need to be in the [geoblacklight-schema](https://github.com/geoblacklight/geoblacklight-schema/blob/master/docs/geoblacklight-schema.markdown) format. You can also configure your Solr deployment using the geoblacklight-schema [Solr configuration files](https://github.com/geoblacklight/geoblacklight-schema/tree/master/conf).
+GeoBlacklight uses [Solr][solr] for as an index for advanced querying and faceting. Documents indexed into Solr need to be in the [geoblacklight-schema](https://github.com/geoblacklight/geoblacklight-schema/blob/master/geoblacklight-schema.md) format. You can also configure your Solr deployment using the geoblacklight-schema [Solr configuration files](https://github.com/geoblacklight/geoblacklight-schema/tree/master/conf).
 
 #### Solr version
 

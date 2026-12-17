@@ -2,7 +2,7 @@
 
 ## OGC GeoPackage
 
-[GeoPackage](http://www.geopackage.org/) is an encoding standard specified and maintained by the [Open Geospatial Consortium](http://www.opengeospatial.org/), primarily directed towards the structure of SQLite geodatabases. As the GeoPackage standard provides standardization for vector features, tile matrix sets, and raster maps, it may be used as a container for either [vector or raster spatial data sets](https://www.ordnancesurvey.co.uk/support/understanding-gis/raster-vector.html).
+[GeoPackage](http://www.geopackage.org/) is an encoding standard specified and maintained by the [Open Geospatial Consortium](http://www.opengeospatial.org/), primarily directed towards the structure of SQLite geodatabases. As the GeoPackage standard provides standardization for vector features, tile matrix sets, and raster maps, it may be used as a container for either [vector or raster spatial data sets](https://web.archive.org/web/20190328171355/https://www.ordnancesurvey.co.uk/support/understanding-gis/raster-vector.html).
 
 To indicate the download is a “GeoPackage”, add this term to the `dct_format_s` [OpenGeoMetadata schema](https://opengeometadata.org/ogm-aardvark/#format) field.
 
@@ -12,7 +12,7 @@ GeoPackages may be rendered using the layer viewer by providing the URL of a sta
 
 ### GeoServer Support
 
-For those who are currently using GeoServer in order to provide access to these data sets, the documentation outlines the process for uploading data sets and extracting [vector](http://docs.geoserver.org/latest/en/user/data/vector/geopkg.html) or [raster](http://docs.geoserver.org/latest/en/user/data/raster/geopkg.html) layers. Further, there also exists a [plugin](http://docs.geoserver.org/latest/en/user/community/geopkg/) which permits one to export vector or raster data layers into GeoPackages (please see [further documentation outlining the extended WMS/WFS output formats](http://docs.geoserver.org/stable/en/user/community/geopkg/output.html)).
+For those who are currently using GeoServer in order to provide access to these data sets, the documentation outlines the process for uploading data sets and extracting [vector](https://docs.geoserver.org/latest/en/user/data/vector/geopkg/) or [raster](https://docs.geoserver.org/latest/en/user/data/raster/geopkg/) layers. Further, there also exists a [plugin](http://docs.geoserver.org/latest/en/user/community/geopkg/) which permits one to export vector or raster data layers into GeoPackages (please see [further documentation outlining the extended WMS/WFS output formats](https://docs.geoserver.org/stable/en/user/community/geopkg/output/)).
 Unfortunately (as stated above), exporting into GeoPackage in GeoServer requires that one install a plugin. Only reading is supported by GeoServer core.
 
 ### ArcMap and ArcGIS Pro Support

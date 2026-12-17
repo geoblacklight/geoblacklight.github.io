@@ -16,7 +16,7 @@ The GeoBlacklight Community Summer 2018 Code has resulted in a new release (1.9.
 
 ### overview
 
-From July 23 - August 3, 2018, developers from Stanford, Princeton, NYU, Cornell, and the University of Minnesota participated in a [GeoBlacklight Summer Code ](https://github.com/geoblacklight/geoblacklight/projects/2) that resulted in the release of [GeoBlacklight 1.9.0](https://github.com/geoblacklight/geoblacklight/releases/tag/v1.9.0). Overall, the was a highly efficient, concentrated burst of activity that led to many upgrades in the code and a variety of improvements to our development workflow. The team also reviewed all recent and backlogged GitHub issues and was able to address over 50 of them during the course of the.
+From July 23 - August 3, 2018, developers from Stanford, Princeton, NYU, Cornell, and the University of Minnesota participated in a [GeoBlacklight Summer Code ](https://web.archive.org/web/20201027105543/https://github.com/geoblacklight/geoblacklight/projects/2) that resulted in the release of [GeoBlacklight 1.9.0](https://github.com/geoblacklight/geoblacklight/releases/tag/v1.9.0). Overall, the was a highly efficient, concentrated burst of activity that led to many upgrades in the code and a variety of improvements to our development workflow. The team also reviewed all recent and backlogged GitHub issues and was able to address over 50 of them during the course of the.
 
 Here's a summary of some upgrades and changes:
 

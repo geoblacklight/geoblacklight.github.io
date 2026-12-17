@@ -18,7 +18,7 @@ The GeoBlacklight Community is excited to announce the release of our next major
 !!! info "KEY LINKS"
 
     * > **[The RubyGems GeoBlacklight v4.0.0 Release](https://rubygems.org/gems/geoblacklight/versions/4.0.0) ([GitHub](https://github.com/geoblacklight/geoblacklight/releases/tag/v4.0.0))**
-    * > **[Guide for Upgrading to GeoBlacklight Version 4](https://geoblacklight.org/documentation/upgrading/Upgrading_to_version_4_0/)**
+    * > **[Guide for Upgrading to GeoBlacklight Version 4](../../documentation/older-versions/upgrade_version_4_0.md)**
     * > **[Guide for Upgrading Metadata to the OpenGeoMetadata (OGM) Aardvark Schema](https://opengeometadata.org/upgrade-metadata/)**
     * > **[gbl2aardvark](https://kgjenkins.github.io/gbl2aardvark/)**: A new web-hosted application to automatically convert GeoBlacklight 1.0 JSON files to the OGM Aardvark schema
 
@@ -40,7 +40,7 @@ By default, GeoBlacklight 4.0 displays all human-readable OGM Aardvark metadata 
 
 _Image caption: Sample record item view page displaying new OGM Aardvark metadata fields and values_
 
-> Note: Learn how to customize your item view pages with the Application Configuration section of the new [Guide for Upgrading to GeoBlacklight Version 4](https://geoblacklight.org/documentation/upgrading/Upgrading_to_version_4_0/)
+> Note: Learn how to customize your item view pages with the Application Configuration section of the new [Guide for Upgrading to GeoBlacklight Version 4](../../documentation/older-versions/upgrade_version_4_0.md)
 
 ---
 
@@ -62,10 +62,10 @@ We focused our Summmer Community Sprint 2022 on improving the technical document
 
 Check out our new application documentation site at [https://geoblacklight.org/documentation](https://geoblacklight.org/documentation/). Notable additions include:
 
-- a [detailed guide for upgrading to version 4.0](https://geoblacklight.org/documentation/upgrading/Upgrading_to_version_4_0/)
-- an updated and vetted [Quickstart Guide](https://geoblacklight.org/documentation/installation/geoblacklight_quick_start/) and [Developer's Guide](https://geoblacklight.org/documentation/installation/getting_started_developers/) for installing GeoBlacklight locally
-- a new section called [Running in Production](https://geoblacklight.org/documentation/production/hardware_recommendations/), which includes example environments and maintenance recommendations
-- new guides for adding customizations to Leaflet: [Homepage Map Centroid Clusters](https://geoblacklight.org/documentation/customization/homepage_map_centroid_clusters/) and [Dynamic Basemap Switching](https://geoblacklight.org/documentation/customization/dynamic_basemap_switching/)
+- a [detailed guide for upgrading to version 4.0](../../documentation/older-versions/upgrade_version_4_0.md)
+- an updated and vetted [Quickstart Guide](../../documentation/geoblacklight_quick_start.md) and [Developer's Guide](../../documentation/developers.md) for installing GeoBlacklight locally
+- a new section called [Running in Production](../../documentation/hardware_recommendations.md), which includes example environments and maintenance recommendations
+- new guides for adding customizations to Leaflet: [Homepage Map Centroid Clusters](../../documentation/leaflet.md#homepage-map-centroid-clusters) and [Dynamic Basemap Switching](../../documentation/leaflet.md#dynamic-basemap-switching)
 
 ### 2.3 OpenGeoMetadata documentation
 
