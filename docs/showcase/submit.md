@@ -31,7 +31,7 @@ hide:
 1. Navigate to this folder: `docs/showcase/`.
 1. Add your image to the showcase folder (jpg or png).
 1. Open `docs/showcase/index.md`.
-1. Create a new entry by copying and pasting the following template into the index.md file.
+1. Create a new entry by copying and pasting the following template into the index.md file, between two existing `<li>...</li>` entries inside the `<ul>`. The Showcase list is written in HTML, so indentation doesn't matter, but Markdown formatting won't work inside it: write any links in the description as `<a href="...">...</a>`. If you don't have a code repository to share, delete the line with the GitHub link.
 
     !!! tip "Tips"
 
@@ -40,30 +40,24 @@ hide:
 
     === "template"
 
-        ``` markdown
-        -   [![TITLE-OF-YOUR-SITE](YOUR-IMAGE-FILE-NAME.JPG or .PNG)](LINK-TO-YOUR-SITE)
-
-            #### [TITLE-OF-YOUR-SITE](LINK-TO-YOUR-SITE)
-
-            DESCRIPTION
-
-            :octicons-link-external-16: https://LINK-TO-YOUR-SITE
-
-            :simple-github: https://github.com/LINK-TO-YOUR-CODE-REPO
+        ``` html
+        <li>
+          <img class="thumbnail" alt="" src="YOUR-IMAGE-FILE-NAME.JPG or .PNG" />
+          <p class="title"><a href="LINK-TO-YOUR-SITE">TITLE-OF-YOUR-SITE</a></p>
+          <p>DESCRIPTION</p>
+          <p class="repo-link"><a href="https://github.com/LINK-TO-YOUR-CODE-REPO">https://github.com/LINK-TO-YOUR-CODE-REPO</a></p>
+        </li>
         ```
 
     === "example"
 
-        ``` markdown
-        -   [![Big Ten Academic Alliance Geoportal](btaa-geoportal.png)](https://geo.btaa.org)
-
-            #### [Big Ten Academic Alliance Geoportal](https://geo.btaa.org)
-
-            The Big Ten Academic Alliance Geoportal aggregates metadata from 14 institutions providing a single place to find and use aerial imagery, geospatial data, and scanned maps from multiple GIS data clearinghouses and library catalogs.
-
-            :octicons-link-external-16: https://geo.btaa.org
-
-            :simple-github: https://github.com/geobtaa/geoportal
+        ``` html
+        <li>
+          <img class="thumbnail" alt="" src="btaa-geoportal.png" />
+          <p class="title"><a href="https://geo.btaa.org">Big Ten Academic Alliance Geoportal</a></p>
+          <p>The Big Ten Academic Alliance Geoportal aggregates metadata from 14 institutions providing a single place to find and use aerial imagery, geospatial data, and scanned maps from multiple GIS data clearinghouses and library catalogs.</p>
+          <p class="repo-link"><a href="https://github.com/geobtaa/geoportal">https://github.com/geobtaa/geoportal</a></p>
+        </li>
         ```
 
 1. Replace all of the placeholder text and values with your own. (The text you need to replace in the template is in ALL CAPS so that you can differentiate it. Don't use ALL CAPS for your own text.)
